@@ -1,0 +1,96 @@
+[
+    {
+        "id": "3af21e1257c31917",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b88fa898b764b3a9",
+        "type": "http in",
+        "z": "3af21e1257c31917",
+        "name": "Receive Telemetry",
+        "url": "/api/sensor",
+        "method": "put",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 140,
+        "wires": [
+            [
+                "7d46aa107e825843",
+                "c587fcac7e88afc9"
+            ]
+        ]
+    },
+    {
+        "id": "7d46aa107e825843",
+        "type": "http response",
+        "z": "3af21e1257c31917",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 720,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c587fcac7e88afc9",
+        "type": "debug",
+        "z": "3af21e1257c31917",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "3391706408a7d66d",
+        "type": "http in",
+        "z": "3af21e1257c31917",
+        "name": "Receive Telemetry (1)",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 240,
+        "y": 300,
+        "wires": [
+            [
+                "f64e4c7c661f87e5",
+                "c587fcac7e88afc9"
+            ]
+        ]
+    },
+    {
+        "id": "f64e4c7c661f87e5",
+        "type": "function",
+        "z": "3af21e1257c31917",
+        "name": "function 1",
+        "func": "msg.payload=\n{\n    \"sensor_id\": \"ESP32_01\",\n    \"temperature\": 24.5,\n    \"humidity\": 60\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 300,
+        "wires": [
+            [
+                "7d46aa107e825843"
+            ]
+        ]
+    }
+]
